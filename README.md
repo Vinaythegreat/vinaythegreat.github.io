@@ -8,6 +8,8 @@ Animated personal portfolio. Plain static HTML/CSS with a few lines of JS — no
 | `/ember/` | Ember |
 | `/ultraviolet/` | Ultraviolet |
 | `/arctic/` | Arctic (light) |
+| `/neon-coast/` | Neon Coast (sunset crime-thriller mood) |
+| `/ink-comic/` | Ink & Ink (comic-book pop-art) |
 
 ## Run locally
 ```
