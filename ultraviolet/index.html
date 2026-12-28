@@ -124,6 +124,36 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
   .tline{transform-origin:top;animation:draw linear both;animation-timeline:view();animation-range:entry 20% exit 60%}
   .glowtxt{background:linear-gradient(90deg,#F1EEFF 50%,#3A3260 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fill linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
 }
+/* ——— mobile ——— */
+.mnav{display:none}
+.burger{list-style:none;cursor:pointer;position:relative;z-index:60;width:48px;height:48px;border-radius:14px;border:1px solid rgba(241,238,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:#140F30}
+.burger::-webkit-details-marker{display:none}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:#F1EEFF;transition:transform .45s cubic-bezier(.7,0,.2,1),width .45s}
+.burger span:last-child{width:12px;margin-left:8px}
+.mnav[open] .burger span:first-child{transform:translateY(4.5px) rotate(45deg)}
+.mnav[open] .burger span:last-child{width:20px;margin-left:0;transform:translateY(-4.5px) rotate(-45deg)}
+.mpanel{position:fixed;inset:0;z-index:55;background:#0B0820;padding:110px 24px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;overflow-y:auto}
+.mnav[open] .mpanel{animation:menuIn .6s cubic-bezier(.7,0,.2,1) both}
+@keyframes menuIn{from{clip-path:circle(0 at calc(100% - 44px) 50px)}to{clip-path:circle(150% at calc(100% - 44px) 50px)}}
+.mlink{display:flex;align-items:baseline;gap:16px;padding:10px 0;min-height:44px;text-decoration:none;color:#F1EEFF;font-size:clamp(38px,11vw,56px);font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;border-bottom:1px solid rgba(241,238,255,.1)}
+.mlink:hover{color:var(--accent)}
+.mnav[open] .mlink,.mnav[open] .mfoot{animation:fadeUp .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i) * 70ms + 220ms)}
+@media (max-width: 860px){
+  .desk-nav,.desk-pill{display:none !important}
+  .mnav{display:block}
+  .px{padding-left:20px !important;padding-right:20px !important}
+  .hero{min-height:0 !important}
+  .hero-in{padding-top:56px !important;padding-bottom:72px !important}
+  .sec{padding-top:72px !important;padding-bottom:72px !important}
+  .orbit{height:560px !important;transform:scale(.7);margin:-84px 0 !important;flex-basis:100% !important}
+  .tl-wrap{padding-left:30px !important}
+  .tl-dot{left:-27px !important}
+  .card-p{padding:24px !important}
+  .term{font-size:13px !important;padding:22px 18px 26px !important}
+  .theme-sw{display:none !important}
+  .stat{padding:26px !important}
+  .stat .disp{font-size:80px !important}
+}
 @media (prefers-reduced-motion: reduce){.pf *,.pf *::before,.pf *::after{animation:none !important;transition:none !important}}
 .m-off *,.m-off *::before,.m-off *::after{animation:none !important;transition:none !important}
 </style>
@@ -132,32 +162,50 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
 <div class="pf m-on" style="--accent: #FF4D9D; width: 100%; min-height: 100vh">
 
 <!-- ═════════ NAV ═════════ -->
-<header style="position: relative; z-index: 5; max-width: 1360px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<header class="px" style="position: relative; z-index: 5; max-width: 1360px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
   <a href="#top" class="disp fu logo" aria-label="here.is-a.dev, back to top" style="text-decoration: none; font-weight: 900; font-size: 22px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; min-height: 44px">
     <span class="tile" aria-hidden="true" style="display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: #0B0820; font-size: 15px">VM</span>
     <span class="lg" aria-hidden="true"><span style="display: inline-flex; color: #F1EEFF; --roll: var(--accent)"><span class="lg-l" style="--i: 0"><span>h</span></span><span class="lg-l" style="--i: 1"><span>e</span></span><span class="lg-l" style="--i: 2"><span>r</span></span><span class="lg-l" style="--i: 3"><span>e</span></span></span><span style="display: inline-flex; color: #968EC0; --roll: #F1EEFF"><span class="lg-l" style="--i: 4"><span>.</span></span><span class="lg-l" style="--i: 5"><span>i</span></span><span class="lg-l" style="--i: 6"><span>s</span></span><span class="lg-l" style="--i: 7"><span>-</span></span><span class="lg-l" style="--i: 8"><span>a</span></span></span><span style="display: inline-flex; color: var(--accent); --roll: #F1EEFF"><span class="lg-l" style="--i: 9"><span>.</span></span><span class="lg-l" style="--i: 10"><span>d</span></span><span class="lg-l" style="--i: 11"><span>e</span></span><span class="lg-l" style="--i: 12"><span>v</span></span></span></span><span class="lg-cur" aria-hidden="true"></span>
   </a>
-  <nav aria-label="Primary" class="fu d1" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 14px; font-weight: 500">
+  <nav aria-label="Primary" class="desk-nav fu d1" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 14px; font-weight: 500">
     <a href="#about" class="nav-a">About</a>
     <a href="#stack" class="nav-a">Stack</a>
     <a href="#journey" class="nav-a">Journey</a>
     <a href="#work" class="nav-a">Work</a>
     <a href="#contact" class="nav-a">Contact</a>
   </nav>
-  <div class="fu d2 mono" style="display: flex; align-items: center; gap: 10px; font-size: 12px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(241,238,255,.16); color: #D9D3F5">
+  <div class="desk-pill fu d2 mono" style="display: flex; align-items: center; gap: 10px; font-size: 12px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(241,238,255,.16); color: #D9D3F5">
     <span class="dot"></span>
     <span>Open to senior React roles</span>
   </div>
+  <details class="mnav">
+    <summary class="burger" aria-label="Menu"><span></span><span></span></summary>
+    <div class="mpanel">
+      <nav aria-label="Mobile" class="disp" style="display: flex; flex-direction: column">
+        <a href="#about" class="mlink" data-fx="close" style="--i: 0"><span class="mono acc" style="font-size: 13px; font-weight: 400; letter-spacing: 0">01</span>About</a>
+        <a href="#stack" class="mlink" data-fx="close" style="--i: 1"><span class="mono acc" style="font-size: 13px; font-weight: 400; letter-spacing: 0">02</span>Stack</a>
+        <a href="#journey" class="mlink" data-fx="close" style="--i: 2"><span class="mono acc" style="font-size: 13px; font-weight: 400; letter-spacing: 0">03</span>Journey</a>
+        <a href="#work" class="mlink" data-fx="close" style="--i: 3"><span class="mono acc" style="font-size: 13px; font-weight: 400; letter-spacing: 0">04</span>Work</a>
+        <a href="#contact" class="mlink" data-fx="close" style="--i: 4"><span class="mono acc" style="font-size: 13px; font-weight: 400; letter-spacing: 0">05</span>Contact</a>
+      </nav>
+      <div class="mfoot" style="--i: 6; display: flex; flex-direction: column; gap: 16px">
+        <div class="mono" style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #D9D3F5"><span class="dot"></span><span>Open to senior React roles</span></div>
+        <a href="mailto:great.vinayagam@gmail.com" style="font-size: 16px; color: #F1EEFF">great.vinayagam@gmail.com</a>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px"><a href="../" class="mono" style="font-size: 12px; text-decoration: none; padding: 12px 14px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.6">Acid Noir</a><a href="../ember/" class="mono" style="font-size: 12px; text-decoration: none; padding: 12px 14px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.6">Ember</a><a href="../ultraviolet/" class="mono" style="font-size: 12px; text-decoration: none; padding: 12px 14px; border-radius: 999px; border: 1px solid currentColor; opacity: 1" aria-current="page">Ultraviolet</a><a href="../arctic/" class="mono" style="font-size: 12px; text-decoration: none; padding: 12px 14px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.6">Arctic</a></div>
+      </div>
+    </div>
+  </details>
+
 </header>
 
 <!-- ═════════ HERO ═════════ -->
-<section id="top" data-fx="move" style="position: relative; min-height: 860px; display: flex; flex-direction: column; justify-content: center">
+<section id="top" data-fx="move" class="hero" style="position: relative; min-height: 860px; display: flex; flex-direction: column; justify-content: center">
   <div class="orb orb1" aria-hidden="true"></div>
   <div class="orb orb2" aria-hidden="true"></div>
   <div class="spot" aria-hidden="true"></div>
   <svg class="grain" aria-hidden="true" width="100%" height="100%"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#gn)"></rect></svg>
 
-  <div style="position: relative; z-index: 2; max-width: 1360px; width: 100%; margin: 0 auto; padding: 40px 40px 80px">
+  <div class="px hero-in" style="position: relative; z-index: 2; max-width: 1360px; width: 100%; margin: 0 auto; padding: 40px 40px 80px">
     <p class="mono fu" style="margin: 0 0 28px; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: #B7B0D9; display: flex; align-items: center; gap: 14px">
       <span style="width: 48px; height: 1px; background: var(--accent)"></span>
       Senior Front-End Engineer · Comcast
@@ -218,20 +266,20 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
 </section>
 
 <!-- ═════════ ABOUT ═════════ -->
-<section id="about" style="max-width: 1360px; margin: 0 auto; padding: 120px 40px">
+<section id="about" class="px sec" style="max-width: 1360px; margin: 0 auto; padding: 120px 40px">
   <p class="mono rv" style="margin: 0 0 36px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #B7B0D9">(01) — About</p>
   <p class="disp glowtxt" style="margin: 0; font-size: clamp(28px, 3.9vw, 58px); font-weight: 600; line-height: 1.18; letter-spacing: -0.03em; text-wrap: pretty">I turn designs into fast, reusable, production-grade interfaces — and I've done it across agencies, product teams and my own clients, from PHP and WordPress roots to React and Next.js at Comcast.</p>
 
   <div style="margin-top: 110px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px">
-    <div class="rv" style="padding: 36px; border-radius: 28px; border: 1px solid rgba(241,238,255,.12); background: #140F30">
+    <div class="rv stat" style="padding: 36px; border-radius: 28px; border: 1px solid rgba(241,238,255,.12); background: #140F30">
       <div class="disp" style="font-size: 104px; font-weight: 900; line-height: 1; letter-spacing: -0.05em"><span class="cnt k12"></span><span class="acc">+</span></div>
       <p style="margin: 16px 0 0; color: #B7B0D9; font-size: 16px">years building for the web</p>
     </div>
-    <div class="rv" style="padding: 36px; border-radius: 28px; border: 1px solid rgba(241,238,255,.12); background: #140F30">
+    <div class="rv stat" style="padding: 36px; border-radius: 28px; border: 1px solid rgba(241,238,255,.12); background: #140F30">
       <div class="disp" style="font-size: 104px; font-weight: 900; line-height: 1; letter-spacing: -0.05em"><span class="cnt k7"></span><span class="acc">+</span></div>
       <p style="margin: 16px 0 0; color: #B7B0D9; font-size: 16px">years in React.js and Next.js</p>
     </div>
-    <div class="rv" style="padding: 36px; border-radius: 28px; border: 1px solid rgba(241,238,255,.12); background: #140F30">
+    <div class="rv stat" style="padding: 36px; border-radius: 28px; border: 1px solid rgba(241,238,255,.12); background: #140F30">
       <div class="disp" style="font-size: 104px; font-weight: 900; line-height: 1; letter-spacing: -0.05em"><span class="cnt k6"></span></div>
       <p style="margin: 16px 0 0; color: #B7B0D9; font-size: 16px">roles, from freelance to Comcast</p>
     </div>
@@ -239,12 +287,12 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
 </section>
 
 <!-- ═════════ STACK ═════════ -->
-<section id="stack" style="max-width: 1360px; margin: 0 auto; padding: 80px 40px 120px">
+<section id="stack" class="px sec" style="max-width: 1360px; margin: 0 auto; padding: 80px 40px 120px">
   <p class="mono rv" style="margin: 0 0 20px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #B7B0D9">(02) — Stack</p>
   <h2 class="disp rv" style="margin: 0 0 70px; font-size: clamp(40px, 5.6vw, 88px); font-weight: 900; line-height: .95; letter-spacing: -0.04em; text-transform: uppercase">Tools in <span class="shine">orbit.</span></h2>
 
   <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
-    <div class="rv" aria-hidden="true" style="flex: 1 1 520px; min-width: 0; position: relative; height: 560px">
+    <div class="orbit rv" aria-hidden="true" style="flex: 1 1 520px; min-width: 0; position: relative; height: 560px">
       <div class="ring r1">
         <div class="sat" style="--a: 0deg; --r: 150px"><div class="chip" style="--a: 0deg"><span>React.js</span></div></div>
         <div class="sat" style="--a: 120deg; --r: 150px"><div class="chip" style="--a: 120deg"><span>Next.js</span></div></div>
@@ -293,15 +341,15 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
 </section>
 
 <!-- ═════════ JOURNEY ═════════ -->
-<section id="journey" style="max-width: 1360px; margin: 0 auto; padding: 80px 40px 120px">
+<section id="journey" class="px sec" style="max-width: 1360px; margin: 0 auto; padding: 80px 40px 120px">
   <p class="mono rv" style="margin: 0 0 20px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #B7B0D9">(03) — Journey</p>
   <h2 class="disp rv" style="margin: 0 0 80px; font-size: clamp(40px, 5.6vw, 88px); font-weight: 900; line-height: .95; letter-spacing: -0.04em; text-transform: uppercase">Twelve years,<br><span class="outline">one direction.</span></h2>
 
-  <div style="position: relative; display: flex; flex-direction: column; gap: 28px; padding-left: 44px">
+  <div class="tl-wrap" style="position: relative; display: flex; flex-direction: column; gap: 28px; padding-left: 44px">
     <div class="tline" aria-hidden="true" style="position: absolute; left: 10px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), #5CE1E6 70%, rgba(92,225,230,0))"></div>
 
-    <article class="rv tilt" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
-      <span aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(255,77,157,.18)"></span>
+    <article class="rv tilt card-p" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
+      <span class="tl-dot" aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(255,77,157,.18)"></span>
       <div style="flex: 0 1 260px">
         <p class="mono acc" style="margin: 0 0 8px; font-size: 13px">Jul 2022 — Present</p>
         <h3 class="disp" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Comcast</h3>
@@ -310,8 +358,8 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
       <p style="flex: 1 1 420px; margin: 0; font-size: 16px; line-height: 1.7; color: #D9D3F5">Build and maintain customer-facing apps in React, Next.js and TypeScript; ship shared component libraries that keep features consistent across teams; tune rendering and page-load performance; review code and chase down production issues.</p>
     </article>
 
-    <article class="rv tilt" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
-      <span aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid var(--accent)"></span>
+    <article class="rv tilt card-p" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
+      <span class="tl-dot" aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid var(--accent)"></span>
       <div style="flex: 0 1 260px">
         <p class="mono acc" style="margin: 0 0 8px; font-size: 13px">Aug 2021 — Jul 2022</p>
         <h3 class="disp" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">AlytSee Technologies</h3>
@@ -320,8 +368,8 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
       <p style="flex: 1 1 420px; margin: 0; font-size: 16px; line-height: 1.7; color: #D9D3F5">Built a high-performance Next.js app wiring together Algolia search, Courier notifications and Elastic Path commerce APIs, plus the reusable component library it ran on.</p>
     </article>
 
-    <article class="rv tilt" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
-      <span aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid var(--accent)"></span>
+    <article class="rv tilt card-p" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
+      <span class="tl-dot" aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid var(--accent)"></span>
       <div style="flex: 0 1 260px">
         <p class="mono acc" style="margin: 0 0 8px; font-size: 13px">Aug 2018 — Aug 2021</p>
         <h3 class="disp" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">TekClan Software</h3>
@@ -330,8 +378,8 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
       <p style="flex: 1 1 420px; margin: 0; font-size: 16px; line-height: 1.7; color: #D9D3F5">Designed front-end architecture for new UI concepts in React, turned wireframes into working pages, built custom WordPress themes and plugins, and worked directly with clients on new features.</p>
     </article>
 
-    <article class="rv tilt" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
-      <span aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid #5CE1E6"></span>
+    <article class="rv tilt card-p" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
+      <span class="tl-dot" aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid #5CE1E6"></span>
       <div style="flex: 0 1 260px">
         <p class="mono" style="margin: 0 0 8px; font-size: 13px; color: #8FEFF2">Jan 2017 — Aug 2018</p>
         <h3 class="disp" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Chemtrols Industries</h3>
@@ -340,8 +388,8 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
       <p style="flex: 1 1 420px; margin: 0; font-size: 16px; line-height: 1.7; color: #D9D3F5">Built PHP back-end modules and portals on optimized MySQL databases, and supported front-end integration and release testing.</p>
     </article>
 
-    <article class="rv tilt" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
-      <span aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid #5CE1E6"></span>
+    <article class="rv tilt card-p" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
+      <span class="tl-dot" aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid #5CE1E6"></span>
       <div style="flex: 0 1 260px">
         <p class="mono" style="margin: 0 0 8px; font-size: 13px; color: #8FEFF2">Feb 2015 — Jan 2017</p>
         <h3 class="disp" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Freelance</h3>
@@ -350,8 +398,8 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
       <p style="flex: 1 1 420px; margin: 0; font-size: 16px; line-height: 1.7; color: #D9D3F5">Took client sites from requirements to launch — front end, back end, custom WordPress themes and plugins — then trained clients to run them.</p>
     </article>
 
-    <article class="rv tilt" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
-      <span aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid #5CE1E6"></span>
+    <article class="rv tilt card-p" data-fx="tilt" style="padding: 34px 36px; border-radius: 26px; border: 1px solid rgba(241,238,255,.12); background: #140F30; display: flex; flex-wrap: wrap; gap: 20px 48px">
+      <span class="tl-dot" aria-hidden="true" style="position: absolute; left: -41px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #0B0820; border: 2px solid #5CE1E6"></span>
       <div style="flex: 0 1 260px">
         <p class="mono" style="margin: 0 0 8px; font-size: 13px; color: #8FEFF2">Jun 2014 — Feb 2015</p>
         <h3 class="disp" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Lakshith Consulting</h3>
@@ -363,12 +411,12 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
 </section>
 
 <!-- ═════════ WORK ═════════ -->
-<section id="work" style="max-width: 1360px; margin: 0 auto; padding: 80px 40px 120px">
+<section id="work" class="px sec" style="max-width: 1360px; margin: 0 auto; padding: 80px 40px 120px">
   <p class="mono rv" style="margin: 0 0 20px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #B7B0D9">(04) — What I build</p>
   <h2 class="disp rv" style="margin: 0 0 70px; font-size: clamp(40px, 5.6vw, 88px); font-weight: 900; line-height: .95; letter-spacing: -0.04em; text-transform: uppercase">Built to be <span class="acc">fast.</span></h2>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 24px">
-    <article class="rv tilt" data-fx="tilt" style="min-height: 440px; padding: 36px; border-radius: 30px; border: 1px solid rgba(241,238,255,.12); background: linear-gradient(160deg, #1C1640, #0E0A26); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+    <article class="rv tilt card-p" data-fx="tilt" style="min-height: 440px; padding: 36px; border-radius: 30px; border: 1px solid rgba(241,238,255,.12); background: linear-gradient(160deg, #1C1640, #0E0A26); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
       <div style="display: flex; justify-content: space-between; align-items: flex-start">
         <span class="disp" style="font-size: 64px; font-weight: 900; color: transparent; -webkit-text-stroke: 1.5px rgba(241,238,255,.35); line-height: 1">01</span>
         <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
@@ -384,7 +432,7 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
       </div>
     </article>
 
-    <article class="rv tilt" data-fx="tilt" style="min-height: 440px; padding: 36px; border-radius: 30px; border: 1px solid rgba(255,77,157,.3); background: var(--accent); color: #0B0820; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+    <article class="rv tilt card-p" data-fx="tilt" style="min-height: 440px; padding: 36px; border-radius: 30px; border: 1px solid rgba(255,77,157,.3); background: var(--accent); color: #0B0820; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
       <div style="display: flex; justify-content: space-between; align-items: flex-start">
         <span class="disp" style="font-size: 64px; font-weight: 900; color: transparent; -webkit-text-stroke: 1.5px rgba(11,8,32,.45); line-height: 1">02</span>
         <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0B0820" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
@@ -400,7 +448,7 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
       </div>
     </article>
 
-    <article class="rv tilt" data-fx="tilt" style="min-height: 440px; padding: 36px; border-radius: 30px; border: 1px solid rgba(241,238,255,.12); background: linear-gradient(160deg, #0F2A3A, #0E0A26); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+    <article class="rv tilt card-p" data-fx="tilt" style="min-height: 440px; padding: 36px; border-radius: 30px; border: 1px solid rgba(241,238,255,.12); background: linear-gradient(160deg, #0F2A3A, #0E0A26); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
       <div style="display: flex; justify-content: space-between; align-items: flex-start">
         <span class="disp" style="font-size: 64px; font-weight: 900; color: transparent; -webkit-text-stroke: 1.5px rgba(241,238,255,.35); line-height: 1">03</span>
         <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8FEFF2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>
@@ -419,7 +467,7 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
 </section>
 
 <!-- ═════════ TERMINAL ═════════ -->
-<section style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 120px">
+<section class="px" style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 120px">
   <div class="rv" style="max-width: 900px; margin: 0 auto; border-radius: 22px; border: 1px solid rgba(241,238,255,.14); background: #0E0A26; overflow: hidden; box-shadow: 0 60px 120px -40px rgba(92,225,230,.35)">
     <div style="display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid rgba(241,238,255,.1)">
       <span style="width: 12px; height: 12px; border-radius: 50%; background: #FF6B5E"></span>
@@ -427,7 +475,7 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
       <span style="width: 12px; height: 12px; border-radius: 50%; background: #5DD67A"></span>
       <span class="mono" style="margin-left: 14px; font-size: 12px; color: #968EC0">~/vinay/about.ts</span>
     </div>
-    <div class="mono" style="padding: 30px 32px 36px; font-size: 16px; line-height: 1.9; color: #D9D3F5; overflow-x: auto">
+    <div class="term mono" style="padding: 30px 32px 36px; font-size: 16px; line-height: 1.9; color: #D9D3F5; overflow-x: auto">
       <span class="tl" style="--w: 26ch; --s: 26; --d: .4s"><span style="color: #8FEFF2">const</span> vinay = {</span>
       <span class="tl" style="--w: 38ch; --s: 38; --d: 1.5s">  role: <span class="acc">'Senior Front-End Engineer'</span>,</span>
       <span class="tl" style="--w: 26ch; --s: 26; --d: 2.6s">  at: <span class="acc">'Comcast'</span>,</span>
@@ -443,7 +491,7 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
 <!-- ═════════ CONTACT ═════════ -->
 <section id="contact" style="position: relative; overflow: hidden; border-top: 1px solid rgba(241,238,255,.1)">
   <div class="orb" aria-hidden="true" style="width: 700px; height: 700px; left: 50%; top: 40%; margin-left: -350px; background: #5CE1E6; opacity: .16; animation: float1 20s ease-in-out infinite"></div>
-  <div style="position: relative; max-width: 1360px; margin: 0 auto; padding: 140px 40px 100px">
+  <div class="px" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 140px 40px 100px">
     <p class="mono rv" style="margin: 0 0 28px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #B7B0D9">(05) — Contact</p>
     <h2 class="disp rv" style="margin: 0; font-size: clamp(52px, 10vw, 168px); font-weight: 900; line-height: .9; letter-spacing: -0.05em; text-transform: uppercase">
       <a href="mailto:great.vinayagam@gmail.com" class="big-link" style="display: inline-block">Let's build</a><br>
@@ -461,20 +509,23 @@ a{color:#F1EEFF}a:hover{color:#FF4D9D}
     </div>
   </div>
 
-  <footer style="position: relative; max-width: 1360px; margin: 0 auto; padding: 32px 40px 44px; border-top: 1px solid rgba(241,238,255,.1); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: #968EC0">
+  <footer class="px" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 32px 40px 44px; border-top: 1px solid rgba(241,238,255,.1); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: #968EC0">
     <span>© 2026 Vinayaga Moorthy N · Cuddalore, Tamil Nadu</span>
     <a href="#top" class="nav-a mono" style="font-size: 13px">Back to top ↑</a>
   </footer>
 </section>
 
 </div>
-<nav aria-label="Colour themes" style="position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(20,20,26,.78); backdrop-filter: blur(10px); font: 600 12px/1 Inter, system-ui, sans-serif"><a href="../" style="color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 999px;">Acid Noir</a><a href="../ember/" style="color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 999px;">Ember</a><a href="../ultraviolet/" style="color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 999px; background: rgba(255,255,255,.16);" aria-current="page">Ultraviolet</a><a href="../arctic/" style="color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 999px;">Arctic</a></nav>
+<nav aria-label="Colour themes" class="theme-sw" style="position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(20,20,26,.78); backdrop-filter: blur(10px); font: 600 12px/1 Inter, system-ui, sans-serif"><a href="../" style="color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 999px;">Acid Noir</a><a href="../ember/" style="color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 999px;">Ember</a><a href="../ultraviolet/" style="color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 999px; background: rgba(255,255,255,.16);" aria-current="page">Ultraviolet</a><a href="../arctic/" style="color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 999px;">Arctic</a></nav>
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pos(e, el){var r=el.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height};}
   document.querySelectorAll('[data-fx="move"]').forEach(function(el){
     el.addEventListener('pointermove',function(e){var p=pos(e,el);el.style.setProperty('--mx',p.x+'px');el.style.setProperty('--my',p.y+'px');});
+  });
+  document.querySelectorAll('[data-fx="close"]').forEach(function(el){
+    el.addEventListener('click',function(){var d=el.closest('details');if(d)d.removeAttribute('open');});
   });
   document.querySelectorAll('[data-fx="tilt"]').forEach(function(el){
     el.addEventListener('pointermove',function(e){var p=pos(e,el);el.style.setProperty('--mx',p.x+'px');el.style.setProperty('--my',p.y+'px');
